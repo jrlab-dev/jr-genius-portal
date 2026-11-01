@@ -16,3 +16,6 @@
 @media(max-width:650px){.portal-label{min-width:0;max-width:125px;padding:6px 8px}.portal-label strong{font-size:14px}.portal-label small{font-size:9px}}
 
 @media(orientation:landscape) and (max-height:550px){.portal-label{min-width:0;padding:5px 8px}.portal-label strong{font-size:14px}.portal-label small{font-size:9px}}
+
+.gallery-ready:not(.auto-walking):not(.controls-open):not(.fallback-mode) #room::after{content:'行きたい方向を押し続けて進む';position:absolute;z-index:5;left:12px;bottom:calc(16px + env(safe-area-inset-bottom));max-width:calc(100% - 110px);padding:8px 10px;border:1px solid #edc98a66;border-radius:6px;background:#0b1728ed;color:#ffe3ae;font-size:11px;line-height:1.5;pointer-events:none}
+.gallery-ready:not(.auto-walking):not(.controls-open):not(.fallback-mode) #room:has(#canvas.walking)::after{content:'移動中 · 指を離すと停止';border-color:#edc98a}
