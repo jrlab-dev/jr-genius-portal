@@ -2,7 +2,7 @@
  const $=id=>document.getElementById(id);
  const data=[
  {title:'ビッグファイブ性格診断',short:'Big5診断',tag:'自分を知る',desc:'10問から、自分の性格の傾向を知る。無料・登録不要です。',url:'https://bigfive.jr-genius.jp/start.html'},
- {title:'かんじモンRPG',short:'かんじモン',tag:'漢字と冒険する',desc:'読みクイズで戦って、仲間を集めるブラウザゲーム。',url:'https://kanjimon.jr-genius.jp/play/'},
+ {title:'かんじモンRPG',short:'かんじモン',tag:'漢字と冒険する',desc:'読みクイズで戦って、仲間を集めるブラウザゲーム。',url:'https://kanjimon.jr-genius.jp/'},
  {title:'記憶の宮殿',short:'記憶の宮殿',tag:'覚え方を試す',desc:'覚えたいことを頭の中の場所と結びつける。記憶術の体験へ。',url:'https://kioku.jr-genius.jp/'},
  {title:'性格で変わる物語',short:'性格物語',tag:'性格で物語を変える',desc:'登場人物の性格を決めて、物語の流れや結末の変化を楽しもう。',url:'https://big5story.jr-genius.jp/'},
  {title:'電車を作ろう',short:'電車を作ろう',tag:'電車と街をつくる',desc:'自分だけの電車で、小さな街へ。',url:'https://junior-g-rail.j-kato.chatgpt.site/'},

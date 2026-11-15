@@ -8,7 +8,7 @@
 - **[ビッグファイブ性格診断](https://bigfive.jr-genius.jp)** - 心理学のビッグファイブ理論に基づいた科学的性格診断テスト
 
 ### その他のプロジェクト
-- **[かんじモンRPG](https://kanjimon.jr-genius.jp/play/)** - 漢字の読みクイズで戦うブラウザゲーム
+- **[かんじモンRPG](https://kanjimon.jr-genius.jp/)** - 漢字の読みクイズで戦うブラウザゲーム
 - **[記憶の宮殿](https://kioku.jr-genius.jp/)** - 場所と結びつける記憶術の体験
 - **[性格で変わる物語](https://big5story.jr-genius.jp/)** - 登場人物の性格で変わる物語
 - **[電車を作ろう](https://junior-g-rail.j-kato.chatgpt.site/)** - 自分だけの電車と小さな街
