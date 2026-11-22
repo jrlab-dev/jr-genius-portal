@@ -5,7 +5,7 @@
  {title:'かんじモンRPG',short:'かんじモン',tag:'漢字と冒険する',desc:'読みクイズで戦って、仲間を集めるブラウザゲーム。',url:'https://kanjimon.jr-genius.jp/'},
  {title:'記憶の宮殿',short:'記憶の宮殿',tag:'覚え方を試す',desc:'覚えたいことを頭の中の場所と結びつける。記憶術の体験へ。',url:'https://kioku.jr-genius.jp/'},
  {title:'性格で変わる物語',short:'性格物語',tag:'性格で物語を変える',desc:'登場人物の性格を決めて、物語の流れや結末の変化を楽しもう。',url:'https://big5story.jr-genius.jp/'},
- {title:'電車を作ろう',short:'電車を作ろう',tag:'電車と街をつくる',desc:'自分だけの電車で、小さな街へ。',url:'https://junior-g-rail.j-kato.chatgpt.site/'},
+ {title:'電車を作ろう',short:'電車を作ろう',tag:'電車と街をつくる',desc:'自分だけの電車で、小さな街へ。',url:'https://rail.jr-genius.jp/'},
  {title:'ふわポコ（ぽこ・ふわ）',short:'ふわポコ',tag:'声まねとお世話',desc:'ぽこ・ふわと、声まねやお世話で遊ぶペットゲーム。',url:'https://pokofuwa.jr-genius.jp/'},
  {title:'カード工場',short:'カード工場',tag:'つくって集める',desc:'写真や絵から、自分だけのカードをつくって集めよう。',url:'https://cards.jr-genius.jp/'}
  ];
