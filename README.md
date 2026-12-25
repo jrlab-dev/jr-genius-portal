@@ -15,6 +15,7 @@
 - **[ビッグファイブマンV](https://bigfiveman.jr-genius.jp/)** - 性格を題材にしたWeb漫画
 - **[ふわポコ（ぽこ・ふわ）](https://pokofuwa.jr-genius.jp/)** - 声まねとお世話で遊ぶペットゲーム
 - **[カード工場](https://cards.jr-genius.jp/)** - 写真や絵からカードをつくって集める
+- **[かずのぼうけん](https://kazu-no-bouken.pages.dev/)** - 小学1〜6年生の算数を物語で学ぶRPG
 
 ## 更新記録
 
