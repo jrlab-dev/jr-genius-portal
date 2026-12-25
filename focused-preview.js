@@ -5,7 +5,8 @@ const previews=[
  {id:3,title:'性格で変わる物語',src:'assets/story-preview.mp4',width:1.8675,height:3.32},
  {id:4,title:'電車を作ろう',src:'assets/train-preview.mp4',width:2.3,height:1.29375},
  {id:5,title:'ふわポコ · ピアノ',src:'assets/pets-preview.mp4',width:2.3,height:1.29375},
- {id:6,title:'カード工場',src:'assets/cards-preview.mp4',width:1.8675,height:3.32}
+ {id:6,title:'カード工場',src:'assets/cards-preview.mp4',width:1.8675,height:3.32},
+ {id:7,title:'科学博物館',src:'assets/rika-preview.mp4',width:1.8675,height:3.32}
 ];
 export function createFocusedPreview({targets,wake,allowed}){
  const records=new Map(previews.filter(p=>targets[p.id]).map(p=>[p.id,{...p,blocked:false,attempts:0,media:null}]));

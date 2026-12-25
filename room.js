@@ -1,5 +1,5 @@
 import * as THREE from './vendor/three.module.js';
-import {createFocusedPreview} from './focused-preview.js?v=gallery-9';
+import {createFocusedPreview} from './focused-preview.js?v=gallery-10';
 
 // One corridor + one rotunda. Coordinates are metres; the eye height never bobs.
 const HALL_Z=-5, HALL_R=10.5, EYE=1.72;
@@ -10,7 +10,8 @@ export const exhibits=[
  {id:3,x:8.4,z:-7.8,rot:-1.25,approach:[5,-7],color:0xf4bd72},
  {id:4,x:3.4,z:-14.0,rot:-.35,approach:[2,-10],color:0xf4bd72},
  {id:5,x:-3.4,z:-14.0,rot:.35,approach:[-2,-10],color:0xeea6ca},
- {id:6,x:-8.4,z:-7.8,rot:1.25,approach:[-5,-7],color:0xd4ef8a}
+ {id:6,x:-8.4,z:-7.8,rot:1.25,approach:[-5,-7],color:0xd4ef8a},
+ {id:7,x:6.95,z:-11.95,rot:-Math.PI/4,approach:[4,-9],color:0x8fd8ff}
 ];
 export function validPosition(x,z){const inside=(Math.abs(x)<=3.02&&z>=3.5&&z<=23.1)||Math.hypot(x,z-HALL_Z)<=HALL_R-.65;if(!inside)return false;return exhibits.every(d=>{const dx=x-d.x,dz=z-d.z;const front=dx*Math.sin(d.rot)+dz*Math.cos(d.rot),side=dx*Math.cos(d.rot)-dz*Math.sin(d.rot);return Math.abs(side)>1.65||front>=.6})}
 export async function createRoom({canvas,labels,select,reduced,onError,onTourChange=()=>{}}){
@@ -22,7 +23,7 @@ export async function createRoom({canvas,labels,select,reduced,onError,onTourCha
  let touring=false,tourElapsed=0;const touchGround=new THREE.Plane(new THREE.Vector3(0,1,0),0);
  function endTour(){if(!touring)return;touring=false;onTourChange(false)}
  const moving={f:0,b:0,l:0,r:0};const keys=new Set();const loader=new THREE.TextureLoader();
- const [hall,art,ceiling,train,pets,cards]=await Promise.all([loader.loadAsync('assets/hall.webp'),loader.loadAsync('assets/portals.webp'),loader.loadAsync('assets/ceiling.webp'),loader.loadAsync('assets/train-scene.webp'),loader.loadAsync('assets/pokofuwa-scene.webp'),loader.loadAsync('assets/cards-scene.webp')]);cards.colorSpace=THREE.SRGBColorSpace;train.colorSpace=pets.colorSpace=THREE.SRGBColorSpace;
+ const [hall,art,ceiling,train,pets,cards,science]=await Promise.all([loader.loadAsync('assets/hall.webp'),loader.loadAsync('assets/portals.webp'),loader.loadAsync('assets/ceiling.webp'),loader.loadAsync('assets/train-scene.webp'),loader.loadAsync('assets/pokofuwa-scene.webp'),loader.loadAsync('assets/cards-scene.webp'),loader.loadAsync('assets/science-scene.webp')]);science.colorSpace=cards.colorSpace=THREE.SRGBColorSpace;train.colorSpace=pets.colorSpace=THREE.SRGBColorSpace;
  [hall,art].forEach(t=>{t.colorSpace=THREE.SRGBColorSpace;t.anisotropy=Math.min(4,renderer.capabilities.getMaxAnisotropy())});
  const gold=new THREE.MeshStandardMaterial({color:0xb08a4d,metalness:.76,roughness:.34});
  const oldgold=new THREE.MeshStandardMaterial({color:0x54432b,metalness:.65,roughness:.42});
@@ -72,7 +73,7 @@ export async function createRoom({canvas,labels,select,reduced,onError,onTourCha
  const sphereGroup=new THREE.Group();sphereGroup.position.set(0,6.2,HALL_Z);scene.add(sphereGroup);
  for(let i=0;i<4;i++){const r=mesh(new THREE.TorusGeometry(1.4+i*.2,.025,8,80),gold,0,0,0,.5+i*.6,i*.7,0,sphereGroup)}mesh(new THREE.SphereGeometry(.17,16,12),gold,0,0,0,0,0,0,sphereGroup);box(.025,3,.025,gold,0,8,HALL_Z);
  const targets=[],anchors=[];
- const own={4:train,5:pets,6:cards};
+ const own={4:train,5:pets,6:cards,7:science};
  exhibits.forEach((d,i)=>{const group=new THREE.Group();group.position.set(d.x,.1,d.z);group.rotation.y=d.rot;scene.add(group);const w=2.55,h=4.05;
   archFrame(w+.1,h+.05,.19,.31,navy,group);archFrame(w,h,.06,.38,gold,group);
   const inner=archShape(w,h);const geo=new THREE.ShapeGeometry(inner,40);const pos=geo.attributes.position;const uv=geo.attributes.uv;for(let k=0;k<pos.count;k++)uv.setXY(k,((i>=4)?.5+((pos.getX(k)+w/2)/w-.5)*(w/h)/(own[i].image.width/own[i].image.height):(i+(pos.getX(k)+w/2)/w)/4),pos.getY(k)/h);uv.needsUpdate=true;
@@ -112,6 +113,6 @@ export async function createRoom({canvas,labels,select,reduced,onError,onTourCha
  const keydown=e=>{if(touring)return;if(/input|textarea|select/i.test(e.target.tagName)||e.ctrlKey||e.metaKey)return;const k=e.key.toLowerCase();if(['w','a','s','d'].includes(k)){e.preventDefault();keys.add(k);wake()}};const keyup=e=>keys.delete(e.key.toLowerCase());addEventListener('keydown',keydown);addEventListener('keyup',keyup);const stop=()=>{keys.clear();Object.keys(moving).forEach(k=>moving[k]=0);clearPointer()};addEventListener('blur',stop);document.addEventListener('visibilitychange',()=>{if(document.hidden){stop();preview.stop();visible=false}else{visible=!document.body.classList.contains('list-mode');wake()}});
  document.querySelectorAll('[data-move]').forEach(b=>{const end=()=>{moving[b.dataset.move]=0};b.onpointerdown=e=>{e.preventDefault();if(touring)return;b.setPointerCapture(e.pointerId);moving[b.dataset.move]=1;suppressClickUntil=performance.now()+200;wake()};b.onpointerup=end;b.onpointercancel=end;b.onlostpointercapture=end});
  const ro=new ResizeObserver(resize);ro.observe(canvas.parentElement);resize();
- const api={look,resize,pose,cancelTour(){endTour();stop()},startTour(){if(reduced){this.hall();onTourChange(false);return}tourElapsed=0;touring=true;stop();applyPose({x:0,z:21.5,yaw:0,pitch:0});onTourChange(true)},restore(p){endTour();if(p&&[p.x,p.z,p.yaw,p.pitch].every(Number.isFinite)&&validPosition(p.x,p.z))applyPose(p)},setReduced(v){reduced=v;if(v){preview.stop();if(touring)this.hall()}yaw=targetYaw;pitch=targetPitch;wake()},setVisible(v){visible=v;if(!v){stop();preview.stop()}wake()},focus(i){endTour();if(returnPose===null)returnPose=pose();selected=i;const d=exhibits[i];applyPose({x:d.approach[0],z:d.approach[1],yaw:Math.atan2(-(d.x-d.approach[0]),-(d.z-d.approach[1])),pitch:.13})},reset(){if(returnPose){applyPose(returnPose);returnPose=null}else applyPose({x:0,z:21.5,yaw:0,pitch:0});selected=-1},hall(){endTour();stop();returnPose=null;selected=-1;applyPose({x:0,z:1.5,yaw:0,pitch:.06})},entrance(){endTour();stop();returnPose=null;selected=-1;applyPose({x:0,z:21.5,yaw:0,pitch:0})},dispose(){disposed=true;io.disconnect();preview.dispose();cancelAnimationFrame(frame);ro.disconnect();removeEventListener('keydown',keydown);removeEventListener('keyup',keyup);hallTarget.geometry.dispose();hallTarget.material.dispose();renderer.dispose();scene.traverse(o=>{o.geometry?.dispose();if(o.material){const ms=Array.isArray(o.material)?o.material:[o.material];ms.forEach(m=>m.dispose())}});pets.dispose();train.dispose();velvet.dispose();hall.dispose();art.dispose();ceiling.dispose()}};
+ const api={look,resize,pose,cancelTour(){endTour();stop()},startTour(){if(reduced){this.hall();onTourChange(false);return}tourElapsed=0;touring=true;stop();applyPose({x:0,z:21.5,yaw:0,pitch:0});onTourChange(true)},restore(p){endTour();if(p&&[p.x,p.z,p.yaw,p.pitch].every(Number.isFinite)&&validPosition(p.x,p.z))applyPose(p)},setReduced(v){reduced=v;if(v){preview.stop();if(touring)this.hall()}yaw=targetYaw;pitch=targetPitch;wake()},setVisible(v){visible=v;if(!v){stop();preview.stop()}wake()},focus(i){endTour();if(returnPose===null)returnPose=pose();selected=i;const d=exhibits[i];applyPose({x:d.approach[0],z:d.approach[1],yaw:Math.atan2(-(d.x-d.approach[0]),-(d.z-d.approach[1])),pitch:.13})},reset(){if(returnPose){applyPose(returnPose);returnPose=null}else applyPose({x:0,z:21.5,yaw:0,pitch:0});selected=-1},hall(){endTour();stop();returnPose=null;selected=-1;applyPose({x:0,z:1.5,yaw:0,pitch:.06})},entrance(){endTour();stop();returnPose=null;selected=-1;applyPose({x:0,z:21.5,yaw:0,pitch:0})},dispose(){disposed=true;io.disconnect();preview.dispose();cancelAnimationFrame(frame);ro.disconnect();removeEventListener('keydown',keydown);removeEventListener('keyup',keyup);hallTarget.geometry.dispose();hallTarget.material.dispose();renderer.dispose();scene.traverse(o=>{o.geometry?.dispose();if(o.material){const ms=Array.isArray(o.material)?o.material:[o.material];ms.forEach(m=>m.dispose())}});science.dispose();cards.dispose();pets.dispose();train.dispose();velvet.dispose();hall.dispose();art.dispose();ceiling.dispose()}};
  api.debug={pose,validPosition,move,look,teleport(p){if(!validPosition(p.x,p.z))throw Error('unsafe debug pose');applyPose(p)},get preview(){return preview.stats},get stats(){return{touring,tourElapsed,renderCount,inViewport,frame,drawCalls:renderer.info.render.calls,triangles:renderer.info.render.triangles,selected,reduced,visible,eye:camera.position.y}},hall:api.hall,entrance:api.entrance,dispose:api.dispose};wake();return api;
 }

@@ -16,6 +16,7 @@
 - **[ふわポコ（ぽこ・ふわ）](https://pokofuwa.jr-genius.jp/)** - 声まねとお世話で遊ぶペットゲーム
 - **[カード工場](https://cards.jr-genius.jp/)** - 写真や絵からカードをつくって集める
 - **[かずのぼうけん](https://kazu-no-bouken.pages.dev/)** - 小学1〜6年生の算数を物語で学ぶRPG
+- **[イージーとふしぎな科学博物館](https://rika.jr-genius.jp/)** - 小学3〜6年生の理科を実験で学ぶゲーム
 
 ## 更新記録
 
